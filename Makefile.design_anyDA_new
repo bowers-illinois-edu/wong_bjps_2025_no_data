@@ -1,0 +1,36 @@
+
+Design/dist_mats_anyDA_new.rda: Design/dist_mats_data_anyDA_new.R \
+	Data/wrkdatOwnMap_new.rda \
+	Design/nonbimatchingfunctions.R
+	$(RCMD) Design/dist_mats_data_anyDA_new.R
+
+Data/wrkdatOwnMap_anyDA_new.rda: Design/dist_mats_anyDA_new.rda
+
+Design/matches_anyDA_new.rda Design/match_anyDA_new_nofar.rda: Design/match_anyDA_new.R \
+	Design/dist_mats_anyDA_new.rda \
+	Data/wrkdatOwnMap_anyDA_new.rda
+	$(RCMD) Design/match_anyDA_new.R
+
+Design/match_assess_anyDA_new.Rout Figures_Tables/nbmplot_anyDA_new.pdf: Design/match_assess_anyDA_new.R \
+	Design/matches_anyDA_new.rda \
+	Data/wrkdatOwnMap_anyDA_new.rda
+	$(RCMD) Design/match_assess_anyDA_new.R > Design/match_assess_anyDA_new.Rout  
+
+Analysis/analysis_anyDA_new.rda: Analysis/analysis_anyDA_new.R \
+	Design/matches_anyDA_new.rda \
+	Data/wrkdatOwnMap_anyDA_new.rda
+	$(RCMD) Analysis/analysis_anyDA_new.R
+
+Figures_Tables/pairwise_plot_social_cohesion_anyDA_new.pdf: Figures_Tables/plot_pairwise_social_cohesion_anyDA_new.R \
+	Analysis/analysis_anyDA_new.rda
+	$(RCMD) Figures_Tables/plot_pairwise_social_cohesion_anyDA_new.R
+
+Figures_Tables/coefplot_table_anyDA_new.tex Figures_Tables/appendix_xtab_anyDA_new.tex: Analysis/analysis_anyDA_new.rda \
+	Figures_Tables/coefplot_table_anyDA.R
+	$(RCMD) Figures_Tables/coefplot_table_anyDA.R
+
+Figures_Tables/coefplot_anyDA_new.pdf: Figures_Tables/figures_anyDA_new.R \
+	Analysis/analysis_anyDA_new.rda
+	$(RCMD) Figures_Tables/figures_anyDA_new.R
+
+

@@ -1,0 +1,41 @@
+## This file describes the relationships between files that create the data
+## sets used in the design and analysis.
+
+CENSUS_DATA_FILES = Data/CensusData/2006_Data/census_data_csd_06.rda \
+										Data/CensusData/2006_Data/census_data_06.rda
+
+$(CENSUS_DATA_FILES): Data/get_and_setup_2006_census_data.R
+	$(RCMD) Data/get_and_setup_2006_census_data.R
+
+Data/CensusData/2016_Data/census_data_16.rda: Data/get_and_setup_2016_census_data.R
+	$(RCMD) Data/get_and_setup_2016_census_data.R
+
+#Data/da_vmpop_avg_lst.rda: Data/CensusData/2006_Data/census_data_06.rda \
+#	Data/survey.geo.rda \
+#	Data/map_functions.R \
+#	Data/polygon_overlap_calculations.R
+#	$(RCMD) Data/polygon_overlap_calculations.R
+#
+#Data/surv_sf_dat.rda: Data/da_vmpop_avg_lst.rda
+#
+#Data/survey2.rda: Data/da_vmpop_avg_lst.rda \
+#	Data/merge_polygon_info_to_survey.R
+#	$(RCMD) Data/merge_polygon_info_to_survey.R
+#
+#Data/survey_recodes.rda: Data/survey_recodes.R \
+#	Data/survey2.rda \
+#	Design/nonbimatchingfunctions.R
+#	$(RCMD) Data/survey_recodes.R
+
+WORKING_DATA_FILES = Data/wrkdat_new.rda \
+										 Data/wrkdatOwnMap_all_race_new.rda \
+										 Data/wrkdatOwnMap_new.rda \
+										 Data/wrkdat_DA0_new.rda
+
+$(WORKING_DATA_FILES): Data/make_working_files.R \
+	Data/big_wrkdat_thin.rda \
+	Data/CensusData/2006_Data/census_data_06.rda \
+	Data/CensusData/2006_Data/census_data_csd_06.rda \
+	Data/CensusData/2016_Data/census_data_16.rda
+	$(RCMD) Data/make_working_files.R
+

@@ -1,0 +1,128 @@
+\documentclass[10pt]{article}
+% Use the lineno option to display guide line numbers if required.
+
+%\usepackage[natbib=true]{biblatex}
+\usepackage[authordate,natbib=true,backend=biber]{biblatex-chicago}
+\addbibresource{SocialCohesion2022_biber.bib}
+%\templatetype{pnassupportinginfo}
+
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsmath,amsfonts} %,amssymb}
+\usepackage{enumitem} % For reducing bullet list item separation
+\usepackage{libertine}
+\usepackage{inconsolata} % nicer fixed width font
+\usepackage{booktabs}
+\usepackage{float}
+
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+
+\usepackage[font={small},justification=justified,singlelinecheck=false]{caption}
+\usepackage[tracking=smallcaps]{microtype}
+
+%\renewcommand{\linenumberfont}{\normalfont\scriptsize}
+
+\usepackage{etoolbox}
+\usepackage{fancyhdr}
+\usepackage[explicit]{titlesec}
+\usepackage{ragged2e}
+\usepackage{textcase}
+\usepackage[style]{abstract}
+
+\setcounter{secnumdepth}{0}
+
+\usepackage[paperheight=247mm,paperwidth=174mm,top=2cm,left=18mm,bottom=25.8mm,right=22mm,footskip=24pt,headsep=\baselineskip,headheight=24pt]{geometry}
+
+
+\title{Supporting Information for ``A Two Path Theory of Context Effects: Pseudoenvironments and Social Cohesion''}
+%\author{Cara Wong, Jake Bowers, Daniel Rubenson, Mark Fredrickson, and Ashlea Rundlett}
+%\correspondingauthor{Cara Wong.\\E-mail: carawong@illinois.edu}
+\graphicspath{{.}{..}{../figures/}}
+
+%\usepackage[numbers,sort&compress,merge,round]{natbib}
+%\setlength{\bibsep}{0.0pt}
+%\bibliographystyle{pnas-new}
+%\bibliographystyle{naturemag-doi}
+%\renewcommand{\bibsection}{} % Remove header
+%\renewcommand\bibfont{\normalfont\sffamily\fontsize{6}{8}\selectfont} % set font to be sans serif
+%% April 29, 2019: abbreviate journal names
+%\usepackage{jabbrv}
+
+%\renewcommand\@biblabel[1]{ #1.} % Remove brackets from label
+%\def\tagform@#1{\maketag@@@{\bfseries(\ignorespaces#1\unskip\@@italiccorr)}}
+%\renewcommand{\eqref}[1]{\textup{{\normalfont Eq.~(\ref{#1}}\normalfont)}}
+
+\date{\today}
+
+\usepackage[todonotes={textsize=footnotesize}]{changes}
+\usepackage{listings}
+\lstset{
+  language=R,                     % the language of the code
+  basicstyle=\normalsize\ttfamily, % the size of the fonts that are used for the code
+  numbers=left,                   % where to put the line-numbers
+  numberstyle=\tiny\color{NavyBlue},  % the style that is used for the line-numbers
+  stepnumber=1,                   % the step between two line-numbers. If it is 1, each line
+                                  % will be numbered
+  numbersep=5pt,                  % how far the line-numbers are from the code
+  backgroundcolor=\color{white},  % choose the background color. You must add \usepackage{color}
+  showspaces=false,               % show spaces adding particular underscores
+  showstringspaces=false,         % underline spaces within strings
+  showtabs=false,                 % show tabs within strings adding particular underscores
+  frame=single,                   % adds a frame around the code
+  rulecolor=\color{black},        % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+  tabsize=2,                      % sets default tabsize to 2 spaces
+  captionpos=b,                   % sets the caption-position to bottom
+  breaklines=true,                % sets automatic line breaking
+  breakatwhitespace=false,        % sets if automatic breaks should only happen at whitespace
+  keywordstyle=\color{NavyBlue},      % keyword style
+  commentstyle=\color{OliveGreen},   % comment style
+  stringstyle=\color{OliveGreen}      % string literal style
+}
+%\lstMakeShortInline[columns=fixed]
+
+%These next lines tell latex that it is ok to have a practice single graphic
+%taking up most of a page, and they also decrease the space around
+%figures and tables.
+\renewcommand\floatpagefraction{.9}
+\renewcommand\topfraction{.9}
+\renewcommand\bottomfraction{.9}
+\renewcommand\textfraction{.1}
+\setcounter{totalnumber}{50}
+\setcounter{topnumber}{50}
+\setcounter{bottomnumber}{50}
+\setlength{\intextsep}{1ex}
+\setlength{\floatsep}{1ex}
+\setlength{\textfloatsep}{1ex}
+% Tighter tables
+% https://tex.stackexchange.com/questions/31672/column-and-row-padding-in-tables
+\renewcommand{\arraystretch}{.6} % Default value: 1
+
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\LARGE \bfseries \@title \par} % Title
+    \vskip 1em
+    {\large \@author \par} % Author
+   % \vskip 1em
+   % {\small \@date \par} % Date
+  \end{center}
+}
+\makeatother
+
+\begin{document}
+
+%% Comment out or remove this line before generating final copy for submission; this will also remove the warning re: "Consecutive odd pages found".
+%\instructionspage
+\maketitle
+
+%% Adds the main heading for the SI text. Comment out this line if you do not have any supporting information text.
+%\SItext
+
+
+\input{appendix_body}
+
+%\bibliography{SocialCohesion2022_biber}
+
+\printbibliography
+\end{document}

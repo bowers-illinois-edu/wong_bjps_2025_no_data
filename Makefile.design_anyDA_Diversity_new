@@ -1,0 +1,27 @@
+## Matching people who lived in any DA on objective diversity (diversity index)
+## of those DAs using diversity perception index of own maps
+
+Design/dist_mats_anyDA_Diversity_new.rda: Data/wrkdatOwnMap_anyDA_new.rda \
+	Design/dist_mats_data_anyDA_Diversity_new.R
+	$(RCMD) Design/dist_mats_data_anyDA_Diversity_new.R
+
+Design/matches_anyDA_Diversity_new.rda: Design/match_anyDA_Diversity_new.R \
+	Design/dist_mats_anyDA_Diversity_new.rda \
+	Data/wrkdatOwnMap_anyDA_new.rda
+	$(RCMD) Design/match_anyDA_Diversity_new.R
+
+### Assess the matching and produce figures and tables of this assessment.
+Design/match_assess_anyDA_Diversity_new.Rout: Design/match_assess_anyDA_Diversity_new.R \
+	Design/matches_anyDA_Diversity_new.rda \
+	Data/wrkdatOwnMap_anyDA_new.rda
+	$(RCMD) Design/match_assess_anyDA_Diversity_new.R > Design/match_assess_anyDA_Diversity_new.Rout  
+
+Analysis/analysis_anyDA_Diversity_new.rda: Analysis/analysis_anyDA_Diversity_new.R \
+	Design/matches_anyDA_Diversity_new.rda \
+	Data/wrkdatOwnMap_anyDA_new.rda
+	$(RCMD) Analysis/analysis_anyDA_Diversity_new.R
+
+Figures_Tables/coefplot_anyDA_Diversity_new.pdf: Figures_Tables/figures_anyDA_Diversity_new.R \
+	Analysis/analysis_anyDA_Diversity_new.rda
+	$(RCMD) Figures_Tables/figures_anyDA_Diversity_new.R
+

@@ -1,0 +1,24 @@
+## Only allow matching across DA but people who evaluate their DA
+Design/dist_mats_DA_new.rda: Data/wrkdat_DA0_new.rda \
+	Design/dist_mats_data_DA_new.R
+	$(RCMD) Design/dist_mats_data_DA_new.R
+
+Design/matches_DA_new.rda: Design/match_DA_new.R \
+	Design/dist_mats_DA_new.rda \
+	Data/wrkdat_DA0_new.rda
+	$(RCMD) Design/match_DA_new.R
+
+Design/match_assess_DA_new.Rout: Design/match_assess_DA_new.R \
+	Design/matches_DA_new.rda \
+	Data/wrkdat_DA0_new.rda
+	$(RCMD) Design/match_assess_DA_new.R > Design/match_assess_DA_new.Rout  
+
+Analysis/analysis_DA_new.rda: Analysis/analysis_DA_new.R \
+	Design/matches_DA_new.rda
+	$(RCMD) Analysis/analysis_DA_new.R
+
+Figures_Tables/coefplot_DA_new.pdf: Figures_Tables/figures_DA_new.R \
+	Analysis/analysis_DA_new.rda
+	$(RCMD) Figures_Tables/figures_DA_new.R
+
+

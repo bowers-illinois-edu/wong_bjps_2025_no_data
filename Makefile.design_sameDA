@@ -1,0 +1,23 @@
+
+## Comparing people living in the same DA who evaluated their own different maps
+Data/sameDAdat.rda: Data/sameDAdat.R \
+	Data/wrkdatOwnMap_new.rda
+	$(RCMD) Data/sameDAdat.R
+
+Analysis/analysis_sameDA.rda: Analysis/analysis_sameDA.R \
+	Data/sameDAdat.rda
+	$(RCMD) Analysis/analysis_sameDA.R
+
+Figures_Tables/coefplot_SameDA.pdf: Figures_Tables/figures_sameDA.R \
+	Analysis/analysis_sameDA.rda
+	$(RCMD) Figures_Tables/figures_sameDA.R
+
+## Comparing people living in the same DA who evaluated that same census DA
+Analysis/analysis_sameDAviewDA.rda: Analysis/sameDAviewDA.R \
+	Data/wrkdat_DA0_new.rda
+	$(RCMD) Analysis/sameDAviewDA.R
+
+Figures_Tables/coefplot_SameDAViewDA.pdf Figures_Tables/pair_diffs_sameDAviewDA.pdf: Figures_Tables/figures_sameDAviewDA.R \
+	Analysis/analysis_sameDAviewDA.rda
+	$(RCMD) Figures_Tables/figures_sameDAviewDA.R
+
